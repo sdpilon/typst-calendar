@@ -1,4 +1,4 @@
-#let calendar(year: datetime.today().year(), weekstart_is_monday: true, body) = {
+#let calendar(year: datetime.today().year(), weekstart_is_monday: true, daily: _ => [], body) = {
   assert(type(year) == int, message: "Year must be an integer")
   set document(title: str(year) + " calendar")
   let weekstart = if weekstart_is_monday { "monday" } else { "sunday" }
@@ -38,7 +38,10 @@
         stroke: (x, y) => if y != 0 { (thickness: 1.5pt) },
         table.header(..weekday_headers),
         ..empty_days.map(empty_day => []),
-        ..monthly_days.map(day => [#day.display("[day padding:none]")]),
+        ..monthly_days.map(day => [
+          #day.display("[day padding:none]")
+          #daily(day)
+        ]),
       ),
     )
 
